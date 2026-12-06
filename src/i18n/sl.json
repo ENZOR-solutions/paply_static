@@ -776,5 +776,11 @@
   "common.gplay_alt": "Prenesite v Googlu Play",
   "common.in_mobile": "V mobilni aplikaciji",
   "common.email_us": "Pišite nam na info@paply.si",
-  "cta.contact": "Imate vprašanje? Pišite nam na"
+  "cta.contact": "Imate vprašanje? Pišite nam na",
+  "consent.label": "Merjenje oglasov",
+  "consent.title": "Ali smemo meriti svoje oglase?",
+  "consent.body": "Z vašim dovoljenjem na tem spletnem mestu naložimo Metin piksel. Ta nastavi piškotek in družbi Meta (Facebook in Instagram) sporoči, katere strani ste obiskali in ali ste nadaljevali na registracijo, da vidimo, kateri oglasi delujejo. Vašega imena ali e-poštnega naslova ne pošiljamo. <a href=\"{{app}}/privacy\">Politika zasebnosti</a>",
+  "consent.allow": "Dovoli",
+  "consent.decline": "Ne, hvala",
+  "consent.settings": "Merjenje oglasov"
 }
