@@ -809,3 +809,15 @@ a.country:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); bor
 @media (min-width: 1200px) {
   .header-mail-text { display: inline; }
 }
+
+/* ---------- ad measurement consent (assets/js/ads.js) ---------- */
+.ad-consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 0 var(--gutter) 16px; pointer-events: none; }
+.ad-consent-card { pointer-events: auto; max-width: 440px; margin: 0 auto; padding: 16px; background: var(--bg-secondary); border: 1px solid var(--border-emphasis); border-radius: var(--r-card); box-shadow: var(--shadow-lg); }
+.ad-consent-title { margin: 0; font-size: 14px; font-weight: 500; }
+.ad-consent-body { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+.ad-consent-body a { text-decoration: underline; text-underline-offset: 2px; }
+.ad-consent-actions { display: flex; gap: 8px; margin-top: 12px; }
+.ad-consent-actions .btn { flex: 1; }
+.footer-consent { font: inherit; font-size: 14px; color: var(--text-secondary); text-align: left; padding: 5px 0; background: none; border: 0; cursor: pointer; }
+.footer-consent:hover { color: var(--text-primary); }
+@media print { .ad-consent { display: none !important; } }

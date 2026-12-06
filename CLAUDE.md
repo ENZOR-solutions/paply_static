@@ -22,6 +22,7 @@ src/i18n/sl.json, hr.json  translations (flat "key": "text")
 src/i18n/en.json         GENERATED from the English markup; don't edit, but do commit
 assets/css/site.css      all styling (hand-written, no Tailwind)
 assets/js/site.js        all behaviour (no dependencies)
+assets/js/analytics.js   PostHog (cookieless); assets/js/ads.js  Meta pixel (consent first)
 assets/img, assets/fonts optimised WebP/PNG, self-hosted Inter (400/500 variable woff2)
 tools/make_og.py         regenerates assets/img/og-<lang>.png (needs Pillow)
 build.py                 generator
@@ -114,7 +115,15 @@ All motion is CSS keyframes/transitions plus small JS (reveal-on-scroll via Inte
 
 ## Analytics (PostHog)
 
-`assets/js/analytics.js` loads PostHog (EU Cloud) into the **same project as paply.app**; filter by `$host` to separate site from app. It is **cookieless** (`cookieless_mode: 'always'`, needs "Cookieless server hash mode" on in the PostHog project), so there is no consent banner; don't add cookies, localStorage IDs, `identify()` or session replay without adding consent first. It only runs on `paply.si` and `paply.hr` hosts (paply.hr serves this same deployment) (not localhost or Vercel previews) and goes through `/ingest/` (rewrites in `vercel.json` to PostHog EU) so ad blockers don't drop it; keep those rewrites. Besides pageviews and autocapture it sends `app_link_clicked` (`target` = register/login/…) for every link to `{{app}}`. The project token in it is the public write-only key.
+`assets/js/analytics.js` loads PostHog (EU Cloud) into the **same project as paply.app**; filter by `$host` to separate site from app. It is **cookieless** (`cookieless_mode: 'always'`, needs "Cookieless server hash mode" on in the PostHog project), so it needs no consent (the consent card on the site belongs to the Meta pixel, see below); don't add cookies, localStorage IDs, `identify()` or session replay without adding consent first. It only runs on `paply.si` and `paply.hr` hosts (paply.hr serves this same deployment) (not localhost or Vercel previews) and goes through `/ingest/` (rewrites in `vercel.json` to PostHog EU) so ad blockers don't drop it; keep those rewrites. Besides pageviews and autocapture it sends `app_link_clicked` (`target` = register/login/…) for every link to `{{app}}`. The project token in it is the public write-only key.
+
+## Ad Measurement (Meta Pixel)
+
+`assets/js/ads.js`, the same pixel as paply.app (`VITE_META_PIXEL_ID` there), so an ad can be followed from this site to a sign-up in the app. **Off while `PIXEL_ID` at the top of the file is empty**; put the ID from Meta Events Manager there and rebuild.
+- **Consent first:** unlike PostHog this sets cookies, so nothing is loaded from Meta until the visitor clicks Allow in the consent card (`src/partials/consent.html`, included by `layout.html`, strings `consent.*`). The answer is kept in `localStorage['paply-ad-consent']`; afterwards the footer's "Ad measurement" link reopens the card. Turning it off revokes consent and deletes `_fbp`/`_fbc`. Do Not Track / Global Privacy Control count as a no and the card isn't shown. Only on `paply.si` / `paply.hr`, and only once the tab is visible.
+- **Sends:** `PageView` per page and the custom event `SignUpClick` on a click to `{{app}}/register` (navigation waits 200 ms so it gets out). Automatic button/metadata collection is off; no name or e-mail is passed.
+- **Click id:** paply.app is another domain, so after consent the ad's `fbclid` (landing URL or `_fbc` cookie) is appended to links to the app. The app asks for consent again (its own domain).
+- The Privacy Policy (paply.app/privacy, sections 2, 3, 4, 8, 10; source in the app repo) must describe this: change it together with any change here.
 
 ## Build & Deploy
 

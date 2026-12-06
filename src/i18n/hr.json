@@ -776,5 +776,11 @@
   "common.gplay_alt": "Nabavite na Google Playu",
   "common.in_mobile": "U mobilnoj aplikaciji",
   "common.email_us": "Pišite nam na info@paply.si",
-  "cta.contact": "Imate pitanje? Pišite nam na"
+  "cta.contact": "Imate pitanje? Pišite nam na",
+  "consent.label": "Mjerenje oglasa",
+  "consent.title": "Smijemo li mjeriti svoje oglase?",
+  "consent.body": "Uz vaše dopuštenje na ovoj web-stranici učitavamo Meta piksel. On postavlja kolačić i javlja Meti (Facebook i Instagram) koje ste stranice posjetili i jeste li nastavili na registraciju, kako bismo vidjeli koji oglasi djeluju. Vaše ime ni e-adresu ne šaljemo. <a href=\"{{app}}/privacy\">Pravila privatnosti</a>",
+  "consent.allow": "Dopusti",
+  "consent.decline": "Ne, hvala",
+  "consent.settings": "Mjerenje oglasa"
 }

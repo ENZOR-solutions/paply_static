@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=18a1c7afb5">
+<link rel="stylesheet" href="/assets/css/site.css?v=dff5be25d0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paply">
 <meta property="og:title" content="Mobilna aplikacija Paply za Android (iOS kmalu) | Paply">
@@ -34,9 +34,10 @@
 <meta name="twitter:title" content="Mobilna aplikacija Paply za Android (iOS kmalu) | Paply">
 <meta name="twitter:description" content="Aplikacija Paply za Android je v Googlu Play, iOS kmalu: ustvarjajte račune, z AI skenirajte prejete, sprejemajte plačila s Tap to Pay in fiskalizirajte.">
 <meta name="twitter:image" content="https://www.paply.si/assets/img/og-sl.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.paply.si/#org","name":"Paply","url":"https://www.paply.si/","logo":"https://www.paply.si/assets/img/paply-icon-512.png","email":"info@paply.si","parentOrganization":{"@type":"Organization","name":"ENZOR d.o.o.","url":"https://enzor.si/"},"areaServed":["SI","HR","RS"],"sameAs":["https://www.linkedin.com/showcase/paply-app/","https://www.tiktok.com/@paply542"]},{"@type":"WebSite","@id":"https://www.paply.si/#website","url":"https://www.paply.si/","name":"Paply","inLanguage":"sl","publisher":{"@id":"https://www.paply.si/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Domov","item":"https://www.paply.si/sl/"},{"@type":"ListItem","position":2,"name":"Mobilna aplikacija","item":"https://www.paply.si/sl/mobile/"}]},{"@type":"WebPage","@id":"https://www.paply.si/sl/mobile/","url":"https://www.paply.si/sl/mobile/","name":"Mobilna aplikacija Paply za Android (iOS kmalu) | Paply","description":"Aplikacija Paply za Android je v Googlu Play, iOS kmalu: ustvarjajte račune, z AI skenirajte prejete, sprejemajte plačila s Tap to Pay in fiskalizirajte.","inLanguage":"sl","isPartOf":{"@id":"https://www.paply.si/#website"},"dateModified":"2026-11-23","publisher":{"@id":"https://www.paply.si/#org"}}]}</script>
-<script src="/assets/js/site.js?v=28cef8171a" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.paply.si/#org","name":"Paply","url":"https://www.paply.si/","logo":"https://www.paply.si/assets/img/paply-icon-512.png","email":"info@paply.si","parentOrganization":{"@type":"Organization","name":"ENZOR d.o.o.","url":"https://enzor.si/"},"areaServed":["SI","HR","RS"],"sameAs":["https://www.linkedin.com/showcase/paply-app/","https://www.tiktok.com/@paply542"]},{"@type":"WebSite","@id":"https://www.paply.si/#website","url":"https://www.paply.si/","name":"Paply","inLanguage":"sl","publisher":{"@id":"https://www.paply.si/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Domov","item":"https://www.paply.si/sl/"},{"@type":"ListItem","position":2,"name":"Mobilna aplikacija","item":"https://www.paply.si/sl/mobile/"}]},{"@type":"WebPage","@id":"https://www.paply.si/sl/mobile/","url":"https://www.paply.si/sl/mobile/","name":"Mobilna aplikacija Paply za Android (iOS kmalu) | Paply","description":"Aplikacija Paply za Android je v Googlu Play, iOS kmalu: ustvarjajte račune, z AI skenirajte prejete, sprejemajte plačila s Tap to Pay in fiskalizirajte.","inLanguage":"sl","isPartOf":{"@id":"https://www.paply.si/#website"},"dateModified":"2026-12-06","publisher":{"@id":"https://www.paply.si/#org"}}]}</script>
+<script src="/assets/js/site.js?v=a51b82f567" defer></script>
 <script src="/assets/js/analytics.js?v=93a4394e81" defer></script>
+<script src="/assets/js/ads.js?v=32ae19f41f" defer></script>
 </head>
 <body data-page="mobile" data-lang="sl">
 <a class="skip-link" href="#main">Preskoči na vsebino</a>
@@ -288,6 +289,7 @@
       <a href="https://paply.app/terms">Pogoji uporabe</a>
       <a href="https://paply.app/privacy">Politika zasebnosti</a>
       <a href="https://paply.app/dpa">Pogodba o obdelavi podatkov</a>
+      <button type="button" id="ad-consent-open" class="footer-consent" hidden>Merjenje oglasov</button>
     </div>
   </div>
   <div class="wrap footer-bottom">
@@ -302,6 +304,17 @@
     <p>Enzor, programske rešitve d.o.o., Prebačevo 15, 4000 Kranj, Slovenija <span class="dot" aria-hidden="true">·</span> Matična številka: 9725679000 <span class="dot" aria-hidden="true">·</span> ID za DDV: SI52044971</p>
   </div>
 </footer>
+
+<section id="ad-consent" class="ad-consent" hidden aria-label="Merjenje oglasov">
+  <div class="ad-consent-card">
+    <p class="ad-consent-title">Ali smemo meriti svoje oglase?</p>
+    <p class="ad-consent-body">Z vašim dovoljenjem na tem spletnem mestu naložimo Metin piksel. Ta nastavi piškotek in družbi Meta (Facebook in Instagram) sporoči, katere strani ste obiskali in ali ste nadaljevali na registracijo, da vidimo, kateri oglasi delujejo. Vašega imena ali e-poštnega naslova ne pošiljamo. <a href="https://paply.app/privacy">Politika zasebnosti</a></p>
+    <div class="ad-consent-actions">
+      <button type="button" class="btn btn-ghost" data-ad-consent="denied">Ne, hvala</button>
+      <button type="button" class="btn btn-primary" data-ad-consent="granted">Dovoli</button>
+    </div>
+  </div>
+</section>
 
 </body>
 </html>
