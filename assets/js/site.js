@@ -300,6 +300,7 @@
       { id: 'Core', price: 27, allow: 150, seats: 5, core: true },
       { id: 'Pro', price: 59, allow: 400, seats: 15, core: true }
     ];
+    var CUSTOM = { base: 8, per50: 6, seat: 2, tiers: [50, 100, 150, 250, 400, 600, 1000, 1500, 2000, 3000, 4000, 5000, 7500, 10000] };
     function fill(t, vars) { return t.replace(/\{(\w+)\}/g, function (_, k) { return vars[k] !== undefined ? vars[k] : ''; }); }
     function update() {
       var n = parseInt(range.value, 10), needCore = coreBox.checked;
@@ -313,13 +314,19 @@
         var cost = p.price + Math.max(0, n - p.allow) * EXTRA;
         if (!best || cost < best.cost - 0.001) best = { plan: p, cost: cost };
       });
-      var enterprise = n >= 1000 || seats > 15;
-      if (enterprise) {
-        planEl.textContent = 'Enterprise';
-        costEl.innerHTML = '';
-        costEl.textContent = S.custom;
-        breakEl.textContent = S.ent_break;
-        noteEl.textContent = '';
+      if (n >= 1000 || seats > 15) {
+        // Custom plan: base + the smallest e-invoice tier that covers n + extra seats.
+        // Mirrors the app's config/custom_pricing.py (keep in sync).
+        var tier = CUSTOM.tiers.filter(function (t) { return t >= n; })[0];
+        var extraSeats = seats - 1, einv = tier / 50 * CUSTOM.per50;
+        var c = CUSTOM.base + einv + extraSeats * CUSTOM.seat;
+        planEl.textContent = S.custom_name;
+        animateNumberSuffix(costEl, lastCost, c);
+        lastCost = c;
+        breakEl.textContent = fill(S.custom_break, {
+          base: eur(CUSTOM.base), n: tier.toLocaleString(document.documentElement.lang), einv: eur(einv)
+        }) + (extraSeats ? ' ' + fill(S.custom_seats, { seats: extraSeats, seatcost: eur(extraSeats * CUSTOM.seat) }) : '');
+        noteEl.textContent = S.custom_note;
         return;
       }
       var p = best.plan, extra = Math.max(0, n - p.allow);
