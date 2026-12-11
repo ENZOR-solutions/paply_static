@@ -535,6 +535,29 @@ a.country:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); bor
 .select { display: block; width: 100%; min-height: 44px; padding: 0 40px 0 12px; font: inherit; font-size: 15px; color: var(--text-primary); background: var(--bg-secondary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%236B6869' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4.5 6 8.5l4-4'/%3E%3C/svg%3E") no-repeat right 14px center; border: 1px solid var(--border-default); border-radius: var(--r-button); -webkit-appearance: none; appearance: none; cursor: pointer; font-variant-numeric: tabular-nums; }
 .select:hover { border-color: var(--border-emphasis); }
 .select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* custom dropdown (enhances a native <select>, styled like the app's Select) */
+.dd { position: relative; }
+.dd-native { display: none; }
+.dd-btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 15px; text-align: left; color: var(--text-primary); background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--r-button); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.dd-btn:hover { border-color: var(--border-emphasis); }
+.dd-btn:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-surface); }
+.dd-btn[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-surface); }
+.dd-val { min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
+.dd-price { margin-left: auto; color: var(--text-tertiary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dd-chev { flex-shrink: 0; color: var(--text-tertiary); transition: transform .15s; }
+.dd-btn .dd-price + .dd-chev { margin-left: 0; }
+.dd-btn .dd-val + .dd-chev { margin-left: auto; }
+.dd-btn[aria-expanded="true"] .dd-chev { transform: rotate(180deg); }
+.dd-list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; max-height: 296px; overflow-y: auto; overscroll-behavior: contain; padding: 4px; background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--r-card); box-shadow: 0 16px 40px -12px rgba(24, 24, 26, .22), 0 2px 6px rgba(24, 24, 26, .05); animation: dd-in .14s ease-out both; transform-origin: top; }
+.dd-list.is-up { top: auto; bottom: calc(100% + 6px); transform-origin: bottom; }
+.dd-list:focus { outline: none; }
+.dd-opt { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 8px 10px; border-radius: var(--r-input); font-size: 14px; color: var(--text-secondary); cursor: pointer; }
+.dd-opt.is-hl { background: var(--bg-tertiary); color: var(--text-primary); }
+.dd-opt[aria-selected="true"] { background: var(--accent-surface); color: var(--text-primary); font-weight: 500; }
+.dd-opt[aria-selected="true"] .dd-price { color: var(--accent-deep); }
+@keyframes dd-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.dd-list.is-up { animation-name: dd-in-up; }
+@keyframes dd-in-up { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .bld-toggles { display: grid; gap: 10px; }
 .toggle-opt { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border-default); border-radius: var(--r-card); cursor: pointer; transition: border-color .15s, background-color .15s; }
 .toggle-opt:hover { border-color: var(--border-emphasis); }
@@ -553,6 +576,7 @@ a.country:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); bor
 .bld-total { font-size: 40px; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; margin-top: 6px; font-variant-numeric: tabular-nums; }
 .bld-total small { font-size: 14px; color: var(--text-tertiary); font-weight: 400; letter-spacing: 0; }
 .bld-note { font-size: 12px; color: var(--text-tertiary); }
+.bld-note a { color: #F5B95C; text-decoration: underline; text-underline-offset: 3px; }
 .bld-warn, .bld-cheaper { font-size: 13px; border-radius: var(--r-card); padding: 10px 12px; }
 .bld-warn { background: rgba(255, 255, 255, .08); color: var(--bg-tertiary); }
 .bld-cheaper { background: rgba(239, 159, 39, .16); color: #F5B95C; }

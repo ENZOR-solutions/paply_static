@@ -351,6 +351,114 @@
     update();
   })();
 
+  /* ---------------------------------------------------------- dropdown */
+  // Replaces a native <select> with a styled listbox (the app's Select look). The
+  // <select> stays in the page as the value holder (no-JS fallback, crawlers) and
+  // fires 'change' as before. parts(option) -> [label, price or ''].
+  var ddCount = 0;
+  function dropdown(sel, parts) {
+    var uid = 'dd' + (++ddCount);
+    var label = document.querySelector('label[for="' + sel.id + '"]');
+    var wrap = document.createElement('div'); wrap.className = 'dd';
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'dd-btn'; btn.id = uid + '-btn';
+    btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+    var list = document.createElement('div');
+    list.className = 'dd-list'; list.id = uid + '-list'; list.hidden = true;
+    list.setAttribute('role', 'listbox'); list.tabIndex = -1;
+    if (label) {
+      label.id = label.id || uid + '-label';
+      label.htmlFor = btn.id;
+      btn.setAttribute('aria-labelledby', label.id + ' ' + btn.id);
+      list.setAttribute('aria-labelledby', label.id);
+    }
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel); wrap.appendChild(btn); wrap.appendChild(list);
+    sel.classList.add('dd-native'); sel.tabIndex = -1;
+
+    var opts = Array.prototype.slice.call(sel.options), hl = sel.selectedIndex;
+    function row(o, el) {
+      var p = parts(o), v = document.createElement('span'); v.className = 'dd-val'; v.textContent = p[0];
+      el.textContent = ''; el.appendChild(v);
+      if (p[1]) { var pr = document.createElement('span'); pr.className = 'dd-price'; pr.textContent = p[1]; el.appendChild(pr); }
+    }
+    var items = opts.map(function (o, i) {
+      var it = document.createElement('div');
+      it.className = 'dd-opt'; it.id = uid + '-o' + i; it.setAttribute('role', 'option');
+      row(o, it);
+      it.addEventListener('mousemove', function () { highlight(i, false); });
+      it.addEventListener('click', function () { choose(i); });
+      list.appendChild(it);
+      return it;
+    });
+    var chev = '<svg class="dd-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
+    function sync() {
+      row(opts[sel.selectedIndex], btn);
+      btn.insertAdjacentHTML('beforeend', chev);
+      items.forEach(function (it, i) { it.setAttribute('aria-selected', i === sel.selectedIndex ? 'true' : 'false'); });
+    }
+    function highlight(i, scroll) {
+      hl = Math.max(0, Math.min(items.length - 1, i));
+      items.forEach(function (it, j) { it.classList.toggle('is-hl', j === hl); });
+      list.setAttribute('aria-activedescendant', items[hl].id);
+      if (scroll) {
+        var it = items[hl];
+        if (it.offsetTop < list.scrollTop) list.scrollTop = it.offsetTop - 4;
+        else if (it.offsetTop + it.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = it.offsetTop + it.offsetHeight - list.clientHeight + 4;
+      }
+    }
+    function isOpen() { return !list.hidden; }
+    function open() {
+      if (isOpen()) return;
+      list.hidden = false;
+      // Open upwards when there's no room below (minus the mobile total bar).
+      var r = btn.getBoundingClientRect(), bar = $('#cfg-bar.is-on');
+      var below = window.innerHeight - r.bottom - (bar ? bar.offsetHeight : 0);
+      list.classList.toggle('is-up', below < Math.min(list.scrollHeight, 296) + 12 && r.top > below);
+      btn.setAttribute('aria-expanded', 'true');
+      highlight(sel.selectedIndex, true);
+      list.focus({ preventScroll: true });
+      document.addEventListener('pointerdown', outside, true);
+    }
+    function close(refocus) {
+      if (!isOpen()) return;
+      list.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('pointerdown', outside, true);
+      if (refocus) btn.focus({ preventScroll: true });
+    }
+    function outside(e) { if (!wrap.contains(e.target)) close(false); }
+    function choose(i) {
+      if (i !== sel.selectedIndex) {
+        sel.selectedIndex = i;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      sync();
+      close(true);
+    }
+    btn.addEventListener('click', function () { if (isOpen()) close(true); else open(); });
+    btn.addEventListener('keydown', function (e) {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].indexOf(e.key) >= 0) { e.preventDefault(); open(); }
+    });
+    list.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'ArrowDown') highlight(hl + 1, true);
+      else if (k === 'ArrowUp') highlight(hl - 1, true);
+      else if (k === 'Home') highlight(0, true);
+      else if (k === 'End') highlight(items.length - 1, true);
+      else if (k === 'PageDown') highlight(hl + 5, true);
+      else if (k === 'PageUp') highlight(hl - 5, true);
+      else if (k === 'Enter' || k === ' ') choose(hl);
+      else if (k === 'Escape') close(true);
+      else if (k === 'Tab') { close(false); return; }
+      else return;
+      e.preventDefault();
+    });
+    list.addEventListener('focusout', function (e) { if (!wrap.contains(e.relatedTarget)) close(false); });
+    sel.addEventListener('change', sync);
+    sync();
+  }
+
   /* ---------------------------------------------------------- custom plan builder */
   // Prices mirror the app's backend/src/config/custom_pricing.py (PRICING_VERSION 2);
   // the option prices are in the markup (data-eur), the rest is here. Keep in sync.
@@ -368,7 +476,7 @@
     var TOGGLES = ['int', 'api', 'mcp', 'sup'];
     var einvSel = $('#cfg-einv', root), obsSel = $('#cfg-obs', root), aiSel = $('#cfg-ai', root);
     var seatsOut = $('#cfg-seats', root), lines = $('#cfg-lines', root), total = $('#cfg-total', root);
-    var over = $('#cfg-over', root), intNote = $('#cfg-int-note', root), cheaper = $('#cfg-cheaper', root), send = $('#cfg-send', root);
+    var over = $('#cfg-over', root), intNote = $('#cfg-int-note', root), cheaper = $('#cfg-cheaper', root);
     var seats = 2, lastTotal = 23;
     var num = function (n) { return n.toLocaleString(locale); };
     var whole = (window.Intl && Intl.NumberFormat) ? new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 }) : money;
@@ -380,6 +488,12 @@
     // Localise the option and add-on prices (the markup is English-formatted).
     $$('option[data-eur]', root).forEach(function (o) { o.textContent = num(parseInt(o.value, 10)) + ' · ' + eur0(parseFloat(o.getAttribute('data-eur'))); });
     $$('.bld-price[data-eur]', root).forEach(function (s) { s.textContent = eur0(parseFloat(s.getAttribute('data-eur'))); });
+    [einvSel, obsSel, aiSel].forEach(function (s) {
+      dropdown(s, function (o) {
+        var e = o.getAttribute('data-eur');
+        return e ? [num(parseInt(o.value, 10)), eur0(parseFloat(e))] : [o.textContent, ''];
+      });
+    });
 
     function update() {
       var e = opt(einvSel), o = opt(obsSel), a = opt(aiSel), extra = seats - 1;
@@ -420,9 +534,6 @@
         cheaper.appendChild(link);
       }
 
-      var body = S.mail_intro + '\n\n' + items.map(function (it) { return '- ' + it[0] + ': ' + eur(it[1]); }).join('\n') +
-        '\n\n' + fill(S.mail_total, { price: eur(sum) }) + '\n';
-      send.href = 'mailto:info@paply.si?subject=' + encodeURIComponent(S.mail_subject) + '&body=' + encodeURIComponent(body);
     }
     var APP_REGISTER = ($('#estimator a[href*="/register"]') || {}).href || 'https://paply.app/register';
 

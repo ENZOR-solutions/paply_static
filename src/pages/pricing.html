@@ -128,7 +128,7 @@
 <section class="section section-alt" id="custom">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="kicker"><span data-i18n="pricing.cus_kicker">Custom</span> · <span data-i18n="common.coming_soon">Coming soon</span></p>
+      <p class="kicker" data-i18n="pricing.cus_kicker">Custom</p>
       <h2 class="h2" data-i18n="pricing.cus_title">Build your own plan</h2>
       <p class="lead" data-i18n="pricing.cus_desc">Pick only the parts your company needs and see the price straight away. Every custom plan starts with the base at €8 a month. Billed monthly, prices exclude VAT.</p>
     </div>
@@ -209,9 +209,9 @@
         <p class="bld-note" data-i18n="pricing.cfg_rep">Each represented company costs €4.90 a month. Offer codes don't apply to custom plans.</p>
         <p class="bld-warn" id="cfg-int-note" hidden data-i18n="pricing.cfg_int_ai">The email inbox reads invoices with AI. Add AI invoice reading to use it.</p>
         <p class="bld-cheaper" id="cfg-cheaper" hidden></p>
-        <a href="mailto:info@paply.si?subject=Paply%20custom%20plan" class="btn btn-primary btn-block" id="cfg-send"><span data-i18n="pricing.cfg_send">Send us this plan</span><svg class="i" width="18" height="18"><use href="#i-arrow"/></svg></a>
-        <p class="bld-note" data-i18n="pricing.cfg_soon">Custom plans are coming soon. Send us the plan you built and we'll get back to you.</p>
-        <p class="bld-note" data-i18n="pricing.cus_services">Need dedicated support, onboarding, training for your team, a connection to your ERP or a contract on your own terms? Write to us and we'll agree it with you.</p>
+        <a href="{{app}}/register" class="btn btn-primary btn-block"><span data-i18n="pricing.cfg_choose">Choose this plan</span><svg class="i" width="18" height="18"><use href="#i-arrow"/></svg></a>
+        <p class="bld-note" data-i18n="pricing.cfg_signup">When you sign up, pick the same parts in the plan builder and pay by card. You can change your plan later in Billing.</p>
+        <p class="bld-note" data-i18n="pricing.cfg_services">Need dedicated support, onboarding, training for your team, a connection to your ERP or a contract on your own terms? Write to us at <a href="mailto:info@paply.si">info@paply.si</a>.</p>
       </aside>
 
       <div hidden>
@@ -225,9 +225,6 @@
         <span data-k="over_none" data-i18n="pricing.cfg_over_none">Each e-invoice costs {price}.</span>
         <span data-k="cheaper" data-i18n="pricing.cfg_cheaper">The {plan} plan covers everything you picked for {price} a month.</span>
         <span data-k="cheaper_cta" data-i18n="pricing.cfg_cheaper_cta">Choose {plan}</span>
-        <span data-k="mail_subject" data-i18n="pricing.cfg_mail_subject">Paply custom plan</span>
-        <span data-k="mail_intro" data-i18n="pricing.cfg_mail_intro">Hello, I'd like this custom plan:</span>
-        <span data-k="mail_total" data-i18n="pricing.cfg_mail_total">Total: {price} a month excl. VAT</span>
       </div>
     </div>
     <div class="bld-bar" id="cfg-bar">
@@ -276,7 +273,7 @@
         <span data-k="custom_name" data-i18n="pricing.cus_kicker">Custom</span>
         <span data-k="custom_break" data-i18n="pricing.est_s_cus_break">Base {base} + {n} e-invoices {einv}</span>
         <span data-k="custom_seats" data-i18n="pricing.est_s_cus_seats">+ {seats} extra team members {seatcost}</span>
-        <span data-k="custom_note" data-i18n="pricing.est_s_cus_note">Custom plans are coming soon. Add the API, integrations or AI reading in the plan builder above to see the full price.</span>
+        <span data-k="custom_note" data-i18n="pricing.est_s_cus_note">Add the API, integrations or AI reading in the plan builder above to see the full price.</span>
       </div>
     </div>
   </div>
