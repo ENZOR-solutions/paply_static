@@ -351,6 +351,86 @@
     update();
   })();
 
+  /* ---------------------------------------------------------- custom plan builder */
+  // Prices mirror the app's backend/src/config/custom_pricing.py (PRICING_VERSION 2);
+  // the option prices are in the markup (data-eur), the rest is here. Keep in sync.
+  (function () {
+    var root = $('#builder');
+    if (!root) return;
+    var S = strings(root);
+    var BASE = 8, SEAT = 2, SEATS_MAX = 50, OVERAGE = 0.15, AI_DAILY_DIVISOR = 10;
+    // Fixed plans as the app's cheaper_preset() compares them (AI: daily cap x 30).
+    var PRESETS = [
+      { id: 'Start', price: 12, einv: 50, seats: 2, obs: 5, ai: 0, int: false, api: false, mcp: false, sup: false },
+      { id: 'Core', price: 27, einv: 150, seats: 5, obs: 20, ai: 750, int: true, api: true, mcp: true, sup: false },
+      { id: 'Pro', price: 59, einv: 400, seats: 15, obs: 50, ai: 1800, int: true, api: true, mcp: true, sup: true }
+    ];
+    var TOGGLES = ['int', 'api', 'mcp', 'sup'];
+    var einvSel = $('#cfg-einv', root), obsSel = $('#cfg-obs', root), aiSel = $('#cfg-ai', root);
+    var seatsOut = $('#cfg-seats', root), lines = $('#cfg-lines', root), total = $('#cfg-total', root);
+    var over = $('#cfg-over', root), intNote = $('#cfg-int-note', root), cheaper = $('#cfg-cheaper', root), send = $('#cfg-send', root);
+    var seats = 2, lastTotal = 23;
+    var num = function (n) { return n.toLocaleString(locale); };
+    var whole = (window.Intl && Intl.NumberFormat) ? new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 }) : money;
+    function eur0(n) { return whole.format(n); }
+    function fill(t, vars) { return t.replace(/\{(\w+)\}/g, function (_, k) { return vars[k] !== undefined ? vars[k] : ''; }); }
+    function opt(sel) { var o = sel.options[sel.selectedIndex]; return { n: parseInt(o.value, 10), eur: parseFloat(o.getAttribute('data-eur') || '0') }; }
+    function toggleName(id) { return $('#cfg-' + id, root).parentNode.querySelector('b > span').textContent; }
+
+    // Localise the option and add-on prices (the markup is English-formatted).
+    $$('option[data-eur]', root).forEach(function (o) { o.textContent = num(parseInt(o.value, 10)) + ' · ' + eur0(parseFloat(o.getAttribute('data-eur'))); });
+    $$('.bld-price[data-eur]', root).forEach(function (s) { s.textContent = eur0(parseFloat(s.getAttribute('data-eur'))); });
+
+    function update() {
+      var e = opt(einvSel), o = opt(obsSel), a = opt(aiSel), extra = seats - 1;
+      var on = {}; TOGGLES.forEach(function (t) { on[t] = $('#cfg-' + t, root).checked; });
+      var items = [[S.l_base, BASE]];
+      items.push([e.n ? fill(S.l_einv, { n: num(e.n) }) : S.l_einv_none, e.eur]);
+      if (extra) items.push([fill(S.l_seats, { n: extra }), extra * SEAT]);
+      if (o.n) items.push([fill(S.l_obs, { n: num(o.n) }), o.eur]);
+      if (a.n) items.push([fill(S.l_ai, { n: num(a.n), d: num(a.n / AI_DAILY_DIVISOR) }), a.eur]);
+      TOGGLES.forEach(function (t) { if (on[t]) items.push([toggleName(t), parseFloat($('#cfg-' + t, root).getAttribute('data-eur'))]); });
+      var sum = items.reduce(function (s, it) { return s + it[1]; }, 0);
+
+      lines.textContent = '';
+      items.forEach(function (it) {
+        var li = document.createElement('li'), l = document.createElement('span'), r = document.createElement('span');
+        l.textContent = it[0]; r.textContent = eur(it[1]);
+        li.appendChild(l); li.appendChild(r); lines.appendChild(li);
+      });
+      animateNumber(total, lastTotal, sum, 350);
+      lastTotal = sum;
+      seatsOut.textContent = seats;
+      over.textContent = e.n ? fill(S.over, { n: num(e.n), price: eur(OVERAGE) }) : fill(S.over_none, { price: eur(OVERAGE) });
+      intNote.hidden = !(on.int && !a.n);
+
+      var best = null;
+      PRESETS.forEach(function (p) {
+        var covers = e.n <= p.einv && seats <= p.seats && o.n <= p.obs && a.n <= p.ai &&
+          TOGGLES.every(function (t) { return p[t] || !on[t]; });
+        if (covers && p.price <= sum && (!best || p.price < best.price)) best = p;
+      });
+      cheaper.hidden = !best;
+      cheaper.textContent = '';
+      if (best) {
+        cheaper.appendChild(document.createTextNode(fill(S.cheaper, { plan: best.id, price: eur0(best.price) }) + ' '));
+        var link = document.createElement('a');
+        link.href = APP_REGISTER; link.textContent = fill(S.cheaper_cta, { plan: best.id });
+        cheaper.appendChild(link);
+      }
+
+      var body = S.mail_intro + '\n\n' + items.map(function (it) { return '- ' + it[0] + ': ' + eur(it[1]); }).join('\n') +
+        '\n\n' + fill(S.mail_total, { price: eur(sum) }) + '\n';
+      send.href = 'mailto:info@paply.si?subject=' + encodeURIComponent(S.mail_subject) + '&body=' + encodeURIComponent(body);
+    }
+    var APP_REGISTER = ($('#estimator a[href*="/register"]') || {}).href || 'https://paply.app/register';
+    [einvSel, obsSel, aiSel].forEach(function (s) { s.addEventListener('change', update); });
+    TOGGLES.forEach(function (t) { $('#cfg-' + t, root).addEventListener('change', update); });
+    $('#cfg-seats-minus', root).addEventListener('click', function () { seats = Math.max(1, seats - 1); update(); });
+    $('#cfg-seats-plus', root).addEventListener('click', function () { seats = Math.min(SEATS_MAX, seats + 1); update(); });
+    update();
+  })();
+
   /* ---------------------------------------------------------- screenshot gallery */
   $$('[data-gallery]').forEach(function (wrap) {
     var strip = $('.gallery', wrap), prev = $('.prev', wrap), next = $('.next', wrap);

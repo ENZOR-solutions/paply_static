@@ -101,6 +101,7 @@
       </div>
     </div>
     <p class="center small muted mt-24 reveal" data-i18n="pricing.vat_note2">Prices are per month and exclude VAT. Pay yearly and get 2 months free.</p>
+    <p class="center mt-8 reveal"><a class="link-arrow" href="#custom"><span data-i18n="pricing.cfg_jump">Need something in between? Build your own plan</span><svg class="i" width="16" height="16"><use href="#i-arrow"/></svg></a></p>
 
     <div class="extras">
       <div class="extra reveal">
@@ -121,30 +122,118 @@
       </div>
     </div>
 
-    <div class="enterprise reveal" id="custom">
-      <div>
-        <p class="kicker" style="color:#F5B95C"><span data-i18n="pricing.cus_kicker">Custom</span> · <span data-i18n="common.coming_soon">Coming soon</span></p>
-        <h2 class="h3" data-i18n="pricing.cus_title">Build your own plan</h2>
-        <p class="mt-8" data-i18n="pricing.cus_desc">More e-invoices, a bigger team or only the parts you need: put together a plan that fits. From €8 a month, billed monthly, prices exclude VAT.</p>
-        <ul>
-          <li data-i18n="pricing.cus_f1">Base €8 a month: sending and receiving e-invoices, documents, payment reminders, the cash register, accounting exports, support and 1 team member</li>
-          <li data-i18n="pricing.cus_f2">E-invoices: €6 per 50 a month, from none up to 10,000</li>
-          <li data-i18n="pricing.cus_f3">Extra team members: €2 a month each, up to 49</li>
-          <li data-i18n="pricing.cus_f4">Observers who can only view: €1 a month per 5, up to 100</li>
-          <li data-i18n="pricing.cus_f5">AI invoice reading: from 100 a month for €3 up to 10,000 for €260</li>
-          <li data-i18n="pricing.cus_f6">Integrations €6: Stripe, Shopify, Odoo, the email inbox, your own mailbox, payment links and Tap to Pay</li>
-          <li data-i18n="pricing.cus_f7">API access €5 and AI assistants €4 a month</li>
-          <li data-i18n="pricing.cus_f8">Priority support €25 a month</li>
-        </ul>
-        <p class="mt-24 small" data-i18n="pricing.cus_note">Each e-invoice above your plan's allowance costs €0.15, and each represented company €4.90 a month. Offer codes don't apply to custom plans.</p>
-        <p class="mt-8 small" data-i18n="pricing.cus_services">Need dedicated support, onboarding, training for your team, a connection to your ERP or a contract on your own terms? Write to us and we'll agree it with you.</p>
+  </div>
+</section>
+
+<section class="section section-alt" id="custom">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker"><span data-i18n="pricing.cus_kicker">Custom</span> · <span data-i18n="common.coming_soon">Coming soon</span></p>
+      <h2 class="h2" data-i18n="pricing.cus_title">Build your own plan</h2>
+      <p class="lead" data-i18n="pricing.cus_desc">Pick only the parts your company needs and see the price straight away. Every custom plan starts with the base at €8 a month. Billed monthly, prices exclude VAT.</p>
+    </div>
+    <div class="builder reveal" id="builder">
+      <div class="bld-form">
+        <p class="bld-base" data-i18n="pricing.cfg_base">The base (€8 a month) includes sending and receiving e-invoices, documents, payment reminders, the cash register, accounting exports, support and 1 team member.</p>
+        <div class="bld-field">
+          <label for="cfg-einv" data-i18n="pricing.cfg_einv">E-invoices a month</label>
+          <select class="select" id="cfg-einv">
+            <option value="0" data-i18n="pricing.cfg_einv_none">None, each e-invoice billed separately</option>
+            <option value="50" data-eur="6">50 · €6</option>
+            <option value="100" data-eur="12" selected>100 · €12</option>
+            <option value="150" data-eur="18">150 · €18</option>
+            <option value="250" data-eur="30">250 · €30</option>
+            <option value="400" data-eur="48">400 · €48</option>
+            <option value="600" data-eur="72">600 · €72</option>
+            <option value="1000" data-eur="120">1,000 · €120</option>
+            <option value="1500" data-eur="180">1,500 · €180</option>
+            <option value="2000" data-eur="240">2,000 · €240</option>
+            <option value="3000" data-eur="360">3,000 · €360</option>
+            <option value="4000" data-eur="480">4,000 · €480</option>
+            <option value="5000" data-eur="600">5,000 · €600</option>
+            <option value="7500" data-eur="900">7,500 · €900</option>
+            <option value="10000" data-eur="1200">10,000 · €1,200</option>
+          </select>
+          <p class="bld-hint" data-i18n="pricing.cfg_einv_hint">Sent and received through the e-invoice network, represented companies included. €6 per 50; each one above your allowance costs €0.15.</p>
+        </div>
+        <div class="bld-field">
+          <p class="bld-label" id="cfg-seats-label" data-i18n="pricing.cfg_seats">Team members</p>
+          <div class="stepper" role="group" aria-labelledby="cfg-seats-label">
+            <button type="button" id="cfg-seats-minus" aria-label="Fewer team members" data-i18n-attr="aria-label:pricing.est_less"><svg class="i" width="18" height="18"><use href="#i-minus"/></svg></button>
+            <output id="cfg-seats" aria-live="polite">2</output>
+            <button type="button" id="cfg-seats-plus" aria-label="More team members" data-i18n-attr="aria-label:pricing.est_more"><svg class="i" width="18" height="18"><use href="#i-plus"/></svg></button>
+          </div>
+          <p class="bld-hint" data-i18n="pricing.cfg_seats_hint">1 included in the base, then €2 a month for each extra one, up to 50 in total.</p>
+        </div>
+        <div class="bld-field">
+          <label for="cfg-obs" data-i18n="pricing.cfg_obs">Observers</label>
+          <select class="select" id="cfg-obs">
+            <option value="0" data-i18n="pricing.cfg_none">None</option>
+            <option value="5" data-eur="1" selected>5 · €1</option>
+            <option value="10" data-eur="2">10 · €2</option>
+            <option value="20" data-eur="4">20 · €4</option>
+            <option value="50" data-eur="10">50 · €10</option>
+            <option value="100" data-eur="20">100 · €20</option>
+          </select>
+          <p class="bld-hint" data-i18n="pricing.cfg_obs_hint">People who can view, but not change anything. €1 a month per 5.</p>
+        </div>
+        <div class="bld-field">
+          <label for="cfg-ai" data-i18n="pricing.cfg_ai">AI invoice reading a month</label>
+          <select class="select" id="cfg-ai">
+            <option value="0" data-i18n="pricing.cfg_off">Off</option>
+            <option value="100" data-eur="3">100 · €3</option>
+            <option value="300" data-eur="8">300 · €8</option>
+            <option value="1000" data-eur="26">1,000 · €26</option>
+            <option value="3000" data-eur="78">3,000 · €78</option>
+            <option value="5000" data-eur="130">5,000 · €130</option>
+            <option value="10000" data-eur="260">10,000 · €260</option>
+          </select>
+          <p class="bld-hint" data-i18n="pricing.cfg_ai_hint">Supplier invoices read by AI each month, at most a tenth of them in one day.</p>
+        </div>
+        <div class="bld-field">
+          <p class="bld-label" data-i18n="pricing.cfg_addons">Add-ons</p>
+          <div class="bld-toggles">
+            <label class="toggle-opt"><input type="checkbox" id="cfg-int" data-eur="6"><span><b><span data-i18n="pricing.cfg_t_int">Integrations</span><span class="bld-price" data-eur="6">€6</span></b><small data-i18n="pricing.cfg_t_int_h">Stripe, Shopify, Odoo, the email inbox, your own mailbox for sending, payment links and Tap to Pay.</small></span></label>
+            <label class="toggle-opt"><input type="checkbox" id="cfg-api" data-eur="5"><span><b><span data-i18n="pricing.cfg_t_api">API access</span><span class="bld-price" data-eur="5">€5</span></b><small data-i18n="pricing.cfg_t_api_h">Connect your own software with API keys.</small></span></label>
+            <label class="toggle-opt"><input type="checkbox" id="cfg-mcp" data-eur="4"><span><b><span data-i18n="pricing.cfg_t_mcp">AI assistants</span><span class="bld-price" data-eur="4">€4</span></b><small data-i18n="pricing.cfg_t_mcp_h">Connect an AI assistant such as Claude or ChatGPT to your company.</small></span></label>
+            <label class="toggle-opt"><input type="checkbox" id="cfg-sup" data-eur="25"><span><b><span data-i18n="pricing.cfg_t_sup">Priority support</span><span class="bld-price" data-eur="25">€25</span></b><small data-i18n="pricing.cfg_t_sup_h">Your support requests are answered first.</small></span></label>
+          </div>
+        </div>
       </div>
-      <a href="mailto:info@paply.si?subject=Paply%20custom%20plan" class="btn btn-primary btn-lg"><span data-i18n="pricing.contact_us">Contact us</span><svg class="i" width="18" height="18"><use href="#i-arrow"/></svg></a>
+
+      <aside class="bld-sum" aria-labelledby="cfg-sum-title">
+        <h3 class="h4" id="cfg-sum-title" data-i18n="pricing.cfg_sum">Your plan</h3>
+        <ul class="bld-lines" id="cfg-lines"></ul>
+        <p class="bld-total" aria-live="polite"><span id="cfg-total">€23.00</span> <small data-i18n="pricing.est_s_month">/ month excl. VAT</small></p>
+        <p class="bld-note" id="cfg-over"></p>
+        <p class="bld-note" data-i18n="pricing.cfg_rep">Each represented company costs €4.90 a month. Offer codes don't apply to custom plans.</p>
+        <p class="bld-warn" id="cfg-int-note" hidden data-i18n="pricing.cfg_int_ai">The email inbox reads invoices with AI. Add AI invoice reading to use it.</p>
+        <p class="bld-cheaper" id="cfg-cheaper" hidden></p>
+        <a href="mailto:info@paply.si?subject=Paply%20custom%20plan" class="btn btn-primary btn-block" id="cfg-send"><span data-i18n="pricing.cfg_send">Send us this plan</span><svg class="i" width="18" height="18"><use href="#i-arrow"/></svg></a>
+        <p class="bld-note" data-i18n="pricing.cfg_soon">Custom plans are coming soon. Send us the plan you built and we'll get back to you.</p>
+        <p class="bld-note" data-i18n="pricing.cus_services">Need dedicated support, onboarding, training for your team, a connection to your ERP or a contract on your own terms? Write to us and we'll agree it with you.</p>
+      </aside>
+
+      <div hidden>
+        <span data-k="l_base" data-i18n="pricing.cfg_l_base">Base, 1 team member included</span>
+        <span data-k="l_einv" data-i18n="pricing.cfg_l_einv">E-invoices: {n} a month</span>
+        <span data-k="l_einv_none" data-i18n="pricing.cfg_l_einv_none">E-invoices: none included</span>
+        <span data-k="l_seats" data-i18n="pricing.cfg_l_seats">Extra team members: {n}</span>
+        <span data-k="l_obs" data-i18n="pricing.cfg_l_obs">Observers: {n}</span>
+        <span data-k="l_ai" data-i18n="pricing.cfg_l_ai">AI invoice reading: {n} a month (up to {d} a day)</span>
+        <span data-k="over" data-i18n="pricing.cfg_over">Each e-invoice above {n} a month costs {price}.</span>
+        <span data-k="over_none" data-i18n="pricing.cfg_over_none">Each e-invoice costs {price}.</span>
+        <span data-k="cheaper" data-i18n="pricing.cfg_cheaper">The {plan} plan covers everything you picked for {price} a month.</span>
+        <span data-k="cheaper_cta" data-i18n="pricing.cfg_cheaper_cta">Choose {plan}</span>
+        <span data-k="mail_subject" data-i18n="pricing.cfg_mail_subject">Paply custom plan</span>
+        <span data-k="mail_intro" data-i18n="pricing.cfg_mail_intro">Hello, I'd like this custom plan:</span>
+        <span data-k="mail_total" data-i18n="pricing.cfg_mail_total">Total: {price} a month excl. VAT</span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section section-alt" id="estimate">
+<section class="section" id="estimate">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="kicker" data-i18n="pricing.est_kicker">Cost estimator</p>
@@ -183,13 +272,13 @@
         <span data-k="custom_name" data-i18n="pricing.cus_kicker">Custom</span>
         <span data-k="custom_break" data-i18n="pricing.est_s_cus_break">Base {base} + {n} e-invoices {einv}</span>
         <span data-k="custom_seats" data-i18n="pricing.est_s_cus_seats">+ {seats} extra team members {seatcost}</span>
-        <span data-k="custom_note" data-i18n="pricing.est_s_cus_note">Custom plans are coming soon. Add-ons such as the API, integrations or AI reading cost extra; write to us for an offer meanwhile.</span>
+        <span data-k="custom_note" data-i18n="pricing.est_s_cus_note">Custom plans are coming soon. Add the API, integrations or AI reading in the plan builder above to see the full price.</span>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="compare">
+<section class="section section-alt" id="compare">
   <div class="wrap">
     <div class="section-head reveal">
       <h2 class="h2" data-i18n="pricing.cmp_title">Compare plans in detail</h2>
@@ -231,7 +320,7 @@
   </div>
 </section>
 
-<section class="section section-alt" id="faq">
+<section class="section" id="faq">
   <div class="wrap narrow">
     <div class="section-head reveal"><h2 class="h2" data-i18n="pricing.faq_title">Pricing questions</h2></div>
     <div class="faq-list reveal">
