@@ -201,7 +201,7 @@
         </div>
       </div>
 
-      <aside class="bld-sum" aria-labelledby="cfg-sum-title">
+      <aside class="bld-sum" id="cfg-sum" aria-labelledby="cfg-sum-title">
         <h3 class="h4" id="cfg-sum-title" data-i18n="pricing.cfg_sum">Your plan</h3>
         <ul class="bld-lines" id="cfg-lines"></ul>
         <p class="bld-total" aria-live="polite"><span id="cfg-total">€23.00</span> <small data-i18n="pricing.est_s_month">/ month excl. VAT</small></p>
@@ -229,6 +229,10 @@
         <span data-k="mail_intro" data-i18n="pricing.cfg_mail_intro">Hello, I'd like this custom plan:</span>
         <span data-k="mail_total" data-i18n="pricing.cfg_mail_total">Total: {price} a month excl. VAT</span>
       </div>
+    </div>
+    <div class="bld-bar" id="cfg-bar">
+      <p><span data-i18n="pricing.cfg_sum">Your plan</span><b id="cfg-bar-total">€23.00</b><small data-i18n="pricing.est_s_month">/ month excl. VAT</small></p>
+      <a href="#cfg-sum" class="btn btn-primary" data-i18n="pricing.cfg_bar_see">See plan</a>
     </div>
   </div>
 </section>

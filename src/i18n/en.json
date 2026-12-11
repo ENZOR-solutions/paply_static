@@ -633,6 +633,7 @@
   "pricing.cfg_addons": "Add-ons",
   "pricing.cfg_ai": "AI invoice reading a month",
   "pricing.cfg_ai_hint": "Supplier invoices read by AI each month, at most a tenth of them in one day.",
+  "pricing.cfg_bar_see": "See plan",
   "pricing.cfg_base": "The base (€8 a month) includes sending and receiving e-invoices, documents, payment reminders, the cash register, accounting exports, support and 1 team member.",
   "pricing.cfg_cheaper": "The {plan} plan covers everything you picked for {price} a month.",
   "pricing.cfg_cheaper_cta": "Choose {plan}",

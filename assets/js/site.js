@@ -399,6 +399,7 @@
         li.appendChild(l); li.appendChild(r); lines.appendChild(li);
       });
       animateNumber(total, lastTotal, sum, 350);
+      if (barTotal) barTotal.textContent = eur(sum);
       lastTotal = sum;
       seatsOut.textContent = seats;
       over.textContent = e.n ? fill(S.over, { n: num(e.n), price: eur(OVERAGE) }) : fill(S.over_none, { price: eur(OVERAGE) });
@@ -424,6 +425,19 @@
       send.href = 'mailto:info@paply.si?subject=' + encodeURIComponent(S.mail_subject) + '&body=' + encodeURIComponent(body);
     }
     var APP_REGISTER = ($('#estimator a[href*="/register"]') || {}).href || 'https://paply.app/register';
+
+    // Mobile total bar (CSS hides it from 960px): on while the options are on
+    // screen and the summary card isn't, so the price stays in view while choosing.
+    var bar = $('#cfg-bar'), barTotal = $('#cfg-bar-total');
+    if (bar && 'IntersectionObserver' in window) {
+      var seen = { form: false, sum: false };
+      var form = $('.bld-form', root), sumCard = $('#cfg-sum', root);
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { seen[en.target === form ? 'form' : 'sum'] = en.isIntersecting; });
+        bar.classList.toggle('is-on', seen.form && !seen.sum);
+      }, { rootMargin: '0px 0px -80px 0px' });
+      io.observe(form); io.observe(sumCard);
+    }
     [einvSel, obsSel, aiSel].forEach(function (s) { s.addEventListener('change', update); });
     TOGGLES.forEach(function (t) { $('#cfg-' + t, root).addEventListener('change', update); });
     $('#cfg-seats-minus', root).addEventListener('click', function () { seats = Math.max(1, seats - 1); update(); });
