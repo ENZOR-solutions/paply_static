@@ -530,7 +530,7 @@
       if (best) {
         cheaper.appendChild(document.createTextNode(fill(S.cheaper, { plan: best.id, price: eur0(best.price) }) + ' '));
         var link = document.createElement('a');
-        link.href = APP_REGISTER; link.textContent = fill(S.cheaper_cta, { plan: best.id });
+        link.href = APP_REGISTER + '?plan=' + best.id.toLowerCase(); link.textContent = fill(S.cheaper_cta, { plan: best.id });
         cheaper.appendChild(link);
       }
 
