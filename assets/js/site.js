@@ -293,12 +293,13 @@
     var seatsOut = $('#est-seats-out', root), coreBox = $('#est-core', root);
     var planEl = $('#est-plan', root), costEl = $('#est-cost', root), breakEl = $('#est-break', root), noteEl = $('#est-note', root);
     var seats = 1, lastCost = 0;
-    var EXTRA = 0.15;
+    var EXTRA = 0.15, SELF_MAX = 10; // self-service stops at 10 users; more is Enterprise
+    var cta = $('.est-result .btn', root), ctaHref = cta.getAttribute('href'), ctaText = cta.textContent;
     var PLANS = [
       { id: 'Free', price: 0, allow: 0, seats: 1, core: false },
       { id: 'Start', price: 12, allow: 50, seats: 2, core: false },
       { id: 'Core', price: 27, allow: 150, seats: 5, core: true },
-      { id: 'Pro', price: 59, allow: 400, seats: 15, core: true }
+      { id: 'Pro', price: 59, allow: 400, seats: 10, core: true }
     ];
     var CUSTOM = { base: 8, per50: 6, seat: 2, tiers: [50, 100, 150, 250, 400, 600, 1000, 1500, 2000, 3000, 4000, 5000, 7500, 10000] };
     function fill(t, vars) { return t.replace(/\{(\w+)\}/g, function (_, k) { return vars[k] !== undefined ? vars[k] : ''; }); }
@@ -306,7 +307,19 @@
       var n = parseInt(range.value, 10), needCore = coreBox.checked;
       out.textContent = n >= 1500 ? '1,500+' : String(n);
       range.style.setProperty('--p', (n / parseInt(range.max, 10) * 100) + '%');
-      seatsOut.textContent = seats >= 16 ? '15+' : String(seats);
+      seatsOut.textContent = seats > SELF_MAX ? SELF_MAX + '+' : String(seats);
+      costEl.classList.remove('is-text');
+      cta.setAttribute('href', ctaHref); cta.textContent = ctaText;
+      if (seats > SELF_MAX) {
+        // Enterprise: priced per contract, so no number.
+        planEl.textContent = 'Enterprise';
+        costEl.textContent = S.ent_cost; costEl.classList.add('is-text');
+        lastCost = 0;
+        breakEl.textContent = S.ent_break;
+        noteEl.textContent = '';
+        cta.setAttribute('href', '#enterprise'); cta.textContent = S.ent_cta;
+        return;
+      }
       var best = null;
       PLANS.forEach(function (p) {
         if (p.seats < seats || (needCore && !p.core)) return;
@@ -314,7 +327,7 @@
         var cost = p.price + Math.max(0, n - p.allow) * EXTRA;
         if (!best || cost < best.cost - 0.001) best = { plan: p, cost: cost };
       });
-      if (n >= 1000 || seats > 15) {
+      if (n >= 1000) {
         // Custom plan: base + the smallest e-invoice tier that covers n + extra seats.
         // Mirrors the app's config/custom_pricing.py (keep in sync).
         var tier = CUSTOM.tiers.filter(function (t) { return t >= n; })[0];
@@ -347,7 +360,7 @@
     range.addEventListener('input', update);
     coreBox.addEventListener('change', update);
     $('#est-seats-minus', root).addEventListener('click', function () { seats = Math.max(1, seats - 1); update(); });
-    $('#est-seats-plus', root).addEventListener('click', function () { seats = Math.min(16, seats + 1); update(); });
+    $('#est-seats-plus', root).addEventListener('click', function () { seats = Math.min(SELF_MAX + 1, seats + 1); update(); });
     update();
   })();
 
@@ -466,14 +479,15 @@
     var root = $('#builder');
     if (!root) return;
     var S = strings(root);
-    var BASE = 8, SEAT = 2, SEATS_MAX = 50, OVERAGE = 0.15, AI_DAILY_DIVISOR = 10;
+    var BASE = 8, SEAT = 2, SEATS_MAX = 10, OVERAGE = 0.15, AI_DAILY_DIVISOR = 10;
     // Fixed plans as the app's cheaper_preset() compares them (AI: daily cap x 30).
+    // Priority support is Enterprise only, so the builder doesn't offer it.
     var PRESETS = [
-      { id: 'Start', price: 12, einv: 50, seats: 2, obs: 5, ai: 0, int: false, api: false, mcp: false, sup: false },
-      { id: 'Core', price: 27, einv: 150, seats: 5, obs: 20, ai: 750, int: true, api: true, mcp: true, sup: false },
-      { id: 'Pro', price: 59, einv: 400, seats: 15, obs: 50, ai: 1800, int: true, api: true, mcp: true, sup: true }
+      { id: 'Start', price: 12, einv: 50, seats: 2, obs: 5, ai: 0, int: false, api: false, mcp: false },
+      { id: 'Core', price: 27, einv: 150, seats: 5, obs: 20, ai: 750, int: true, api: true, mcp: true },
+      { id: 'Pro', price: 59, einv: 400, seats: 10, obs: 50, ai: 1800, int: true, api: true, mcp: true }
     ];
-    var TOGGLES = ['int', 'api', 'mcp', 'sup'];
+    var TOGGLES = ['int', 'api', 'mcp'];
     var einvSel = $('#cfg-einv', root), obsSel = $('#cfg-obs', root), aiSel = $('#cfg-ai', root);
     var seatsOut = $('#cfg-seats', root), lines = $('#cfg-lines', root), total = $('#cfg-total', root);
     var over = $('#cfg-over', root), intNote = $('#cfg-int-note', root), cheaper = $('#cfg-cheaper', root);

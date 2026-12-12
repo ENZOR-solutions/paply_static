@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=1335ce69b7">
+<link rel="stylesheet" href="/assets/css/site.css?v=5d488ecfd7">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paply">
 <meta property="og:title" content="Pricing: Free, Start €12, Core €27, Pro €59 | Paply">
@@ -35,7 +35,7 @@
 <meta name="twitter:description" content="Paply pricing: a free plan forever, then Start €12, Core €27 and Pro €59 a month. Unlimited invoices on every plan. Compare plans and estimate your cost.">
 <meta name="twitter:image" content="https://www.paply.si/assets/img/og-en.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.paply.si/#org","name":"Paply","url":"https://www.paply.si/","logo":"https://www.paply.si/assets/img/paply-icon-512.png","email":"info@paply.si","parentOrganization":{"@type":"Organization","name":"ENZOR d.o.o.","url":"https://enzor.si/"},"areaServed":["SI","HR","RS"],"sameAs":["https://www.linkedin.com/showcase/paply-app/","https://www.tiktok.com/@paply542"]},{"@type":"WebSite","@id":"https://www.paply.si/#website","url":"https://www.paply.si/","name":"Paply","inLanguage":"en","publisher":{"@id":"https://www.paply.si/#org"}},{"@type":"SoftwareApplication","name":"Paply","url":"https://paply.app","applicationCategory":"BusinessApplication","applicationSubCategory":"E-invoicing","operatingSystem":"Web","inLanguage":["en","sl","hr","sr"],"description":"Paply pricing: a free plan forever, then Start €12, Core €27 and Pro €59 a month. Unlimited invoices on every plan. Compare plans and estimate your cost.","publisher":{"@id":"https://www.paply.si/#org"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"EUR","url":"https://www.paply.si/pricing/"},{"@type":"Offer","name":"Start","price":"12","priceCurrency":"EUR","url":"https://www.paply.si/pricing/"},{"@type":"Offer","name":"Core","price":"27","priceCurrency":"EUR","url":"https://www.paply.si/pricing/"},{"@type":"Offer","name":"Pro","price":"59","priceCurrency":"EUR","url":"https://www.paply.si/pricing/"}]},{"@type":"FAQPage","@id":"https://www.paply.si/pricing/#faq","mainEntity":[{"@type":"Question","name":"What happens if I go over my monthly allowance?","acceptedAnswer":{"@type":"Answer","text":"Nothing stops working. Each e-invoice above your plan's allowance costs €0.15 and is added to your next bill. If you regularly go over, a bigger plan is usually cheaper."}},{"@type":"Question","name":"Do invoices sent by email count towards the allowance?","acceptedAnswer":{"@type":"Answer","text":"No. Only e-invoices sent or received through the exchange network count. Email delivery, drafts and PDF downloads are unlimited on every paid plan."}},{"@type":"Question","name":"Can I cancel or change plans at any time?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pay monthly with no lock-in, or yearly and get 2 months free. Upgrades apply right away and you only pay the difference; downgrades take effect at the end of the period you've paid for. You manage it all from Billing in the app."}},{"@type":"Question","name":"Do I need a credit card for the Free plan?","acceptedAnswer":{"@type":"Answer","text":"No. The Free plan is free forever and lets you draft unlimited invoices, design templates and download PDFs. You only add payment details when you choose a paid plan."}},{"@type":"Question","name":"Are prices shown with or without VAT?","acceptedAnswer":{"@type":"Answer","text":"All prices exclude VAT, which is added on your invoice where it applies."}},{"@type":"Question","name":"How do I pay for Paply?","acceptedAnswer":{"@type":"Answer","text":"By card, through Stripe, in the Paply web app. Plans can't be bought inside the mobile app; your subscription from the web works there automatically."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.paply.si/"},{"@type":"ListItem","position":2,"name":"Pricing","item":"https://www.paply.si/pricing/"}]},{"@type":"WebPage","@id":"https://www.paply.si/pricing/","url":"https://www.paply.si/pricing/","name":"Pricing: Free, Start €12, Core €27, Pro €59 | Paply","description":"Paply pricing: a free plan forever, then Start €12, Core €27 and Pro €59 a month. Unlimited invoices on every plan. Compare plans and estimate your cost.","inLanguage":"en","isPartOf":{"@id":"https://www.paply.si/#website"},"dateModified":"2026-12-12","publisher":{"@id":"https://www.paply.si/#org"}}]}</script>
-<script src="/assets/js/site.js?v=eb617c553a" defer></script>
+<script src="/assets/js/site.js?v=19701b3158" defer></script>
 <script src="/assets/js/analytics.js?v=93a4394e81" defer></script>
 <script src="/assets/js/ads.js?v=6ff33e5c25" defer></script>
 </head>
@@ -220,7 +220,7 @@
           <li class="yes">Stripe, Shopify and Odoo connectors</li>
           <li class="yes">Send from your own mailbox</li>
           <li class="yes">REST API access</li>
-          <li class="yes">Priority support</li>
+          <li class="yes">Support by email</li>
         </ul>
       </div>
 
@@ -231,42 +231,31 @@
         <p class="plan-allow"><span>400 e-invoices exchanged a month</span><small>then €0.15 per e-invoice</small></p>
         <a href="https://paply.app/register?plan=pro" class="btn btn-ghost btn-block">Choose Pro</a>
         <ul class="plan-feats">
-          <li class="yes">15 team members</li>
+          <li class="yes">10 team members</li>
           <li class="yes">Up to 50 read-only users</li>
           <li class="inherit">Everything in Core, plus:</li>
           <li class="yes">Higher daily AI scanning limit</li>
-          <li class="yes">Higher support priority</li>
           <li class="yes">Best price per included e-invoice</li>
+        </ul>
+      </div>
+      <div class="plan is-ent reveal" style="--d:4" id="enterprise">
+        <p class="plan-name">Enterprise</p>
+        <p class="plan-tag">For larger companies that want a plan agreed with us</p>
+        <p class="plan-price is-text"><b>Price on request</b></p>
+        <p class="plan-allow"><span>More than 10 users</span><small>Price agreed in a yearly contract</small></p>
+        <a href="mailto:info@paply.si?subject=Paply%20Enterprise" class="btn btn-primary btn-block">Contact sales</a>
+        <ul class="plan-feats">
+          <li class="yes">Phone support and an agreed response time</li>
+          <li class="yes">Onboarding and training for your team</li>
+          <li class="yes">Custom changes we keep working</li>
+          <li class="yes">Help with integrations, such as your ERP</li>
+          <li class="yes">Invoice billing under a yearly contract</li>
         </ul>
       </div>
     </div>
     <p class="center small muted mt-24 reveal">Prices are per month and exclude VAT. Pay yearly and get 2 months free.</p>
-    <p class="center mt-8 reveal"><a class="link-arrow" href="#custom"><span>Need something in between? Build your own plan</span><svg class="i" width="16" height="16"><use href="#i-arrow"/></svg></a></p>
 
-    <div class="extras">
-      <div class="extra reveal">
-        <span class="icon-box"><svg class="i" width="20" height="20"><use href="#i-building"/></svg></span>
-        <div><h3 class="h4">More than one company?</h3><p>Add represented companies to your workspace. Each one is fully separate (its own invoices, partners and fiscalization) but shares your subscription and login. €4.90 a month per company, not available on Free.</p></div>
-      </div>
-      <div class="extra reveal" style="--d:1">
-        <span class="icon-box"><svg class="i" width="20" height="20"><use href="#i-doc"/></svg></span>
-        <div><h3 class="h4">What counts as an exchanged e-invoice?</h3><p>An invoice sent or received through the e-invoice network counts as one. Drafts, PDF previews and downloads, and ordinary email delivery never count.</p></div>
-      </div>
-      <div class="extra reveal">
-        <span class="icon-box"><svg class="i" width="20" height="20"><use href="#i-calendar"/></svg></span>
-        <div><h3 class="h4">Pay yearly, get 2 months free</h3><p>Start €120, Core €270 and Pro €590 a year. Your e-invoice allowance stays monthly, and extra e-invoices and represented companies are billed monthly.</p></div>
-      </div>
-      <div class="extra reveal" style="--d:1">
-        <span class="icon-box"><svg class="i" width="20" height="20"><use href="#i-repeat"/></svg></span>
-        <div><h3 class="h4">Changing plans</h3><p>Upgrades apply right away and you only pay the difference. Downgrades take effect at the end of the period you've already paid for, with no refund.</p></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section class="section section-alt" id="custom">
-  <div class="wrap">
+    <div class="custom-block" id="custom">
     <div class="section-head reveal">
       <p class="kicker">Custom</p>
       <h2 class="h2">Build your own plan</h2>
@@ -303,7 +292,7 @@
             <output id="cfg-seats" aria-live="polite">2</output>
             <button type="button" id="cfg-seats-plus" aria-label="More team members"><svg class="i" width="18" height="18"><use href="#i-plus"/></svg></button>
           </div>
-          <p class="bld-hint">1 included in the base, then €2 a month for each extra one, up to 50 in total.</p>
+          <p class="bld-hint">1 included in the base, then €2 a month for each extra one, up to 10 in total. Need more? <a href="#enterprise">Ask about Enterprise</a>.</p>
         </div>
         <div class="bld-field">
           <label for="cfg-obs">Observers</label>
@@ -336,7 +325,6 @@
             <label class="toggle-opt"><input type="checkbox" id="cfg-int" data-eur="6"><span><b><span>Integrations</span><span class="bld-price" data-eur="6">€6</span></b><small>Stripe, Shopify, Odoo, the email inbox, your own mailbox for sending, payment links and Tap to Pay.</small></span></label>
             <label class="toggle-opt"><input type="checkbox" id="cfg-api" data-eur="5"><span><b><span>API access</span><span class="bld-price" data-eur="5">€5</span></b><small>Connect your own software with API keys.</small></span></label>
             <label class="toggle-opt"><input type="checkbox" id="cfg-mcp" data-eur="4"><span><b><span>AI assistants</span><span class="bld-price" data-eur="4">€4</span></b><small>Connect an AI assistant such as Claude or ChatGPT to your company.</small></span></label>
-            <label class="toggle-opt"><input type="checkbox" id="cfg-sup" data-eur="25"><span><b><span>Priority support</span><span class="bld-price" data-eur="25">€25</span></b><small>Your support requests are answered first.</small></span></label>
           </div>
         </div>
       </div>
@@ -350,8 +338,8 @@
         <p class="bld-warn" id="cfg-int-note" hidden>The email inbox reads invoices with AI. Add AI invoice reading to use it.</p>
         <p class="bld-cheaper" id="cfg-cheaper" hidden></p>
         <a href="https://paply.app/register" class="btn btn-primary btn-block"><span>Choose this plan</span><svg class="i" width="18" height="18"><use href="#i-arrow"/></svg></a>
-        <p class="bld-note">When you sign up, pick the same parts in the plan builder and pay by card. You can change your plan later in Billing.</p>
-        <p class="bld-note">Need dedicated support, onboarding, training for your team, a connection to your ERP or a contract on your own terms? Write to us at <a href="mailto:info@paply.si">info@paply.si</a>.</p>
+        <p class="bld-note">After you sign up, build the same plan in Billing and pay by card. You can change it there later.</p>
+        <p class="bld-note">Need more than 10 users, phone support, onboarding, a connection to your ERP or a yearly contract? <a href="#enterprise">Ask about Enterprise</a>.</p>
       </aside>
 
       <div hidden>
@@ -370,6 +358,31 @@
     <div class="bld-bar" id="cfg-bar">
       <p><span>Your plan</span><b id="cfg-bar-total">€23.00</b><small>/ month excl. VAT</small></p>
       <a href="#cfg-sum" class="btn btn-primary">See plan</a>
+    </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="extras" style="margin-top:0">
+      <div class="extra reveal">
+        <span class="icon-box"><svg class="i" width="20" height="20"><use href="#i-building"/></svg></span>
+        <div><h3 class="h4">More than one company?</h3><p>Add represented companies to your workspace. Each one is fully separate (its own invoices, partners and fiscalization) but shares your subscription and login. €4.90 a month per company, not available on Free.</p></div>
+      </div>
+      <div class="extra reveal" style="--d:1">
+        <span class="icon-box"><svg class="i" width="20" height="20"><use href="#i-doc"/></svg></span>
+        <div><h3 class="h4">What counts as an exchanged e-invoice?</h3><p>An invoice sent or received through the e-invoice network counts as one. Drafts, PDF previews and downloads, and ordinary email delivery never count.</p></div>
+      </div>
+      <div class="extra reveal">
+        <span class="icon-box"><svg class="i" width="20" height="20"><use href="#i-calendar"/></svg></span>
+        <div><h3 class="h4">Pay yearly, get 2 months free</h3><p>Start €120, Core €270 and Pro €590 a year. Your e-invoice allowance stays monthly, and extra e-invoices and represented companies are billed monthly.</p></div>
+      </div>
+      <div class="extra reveal" style="--d:1">
+        <span class="icon-box"><svg class="i" width="20" height="20"><use href="#i-repeat"/></svg></span>
+        <div><h3 class="h4">Changing plans</h3><p>Upgrades apply right away and you only pay the difference. Downgrades take effect at the end of the period you've already paid for, with no refund.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -413,6 +426,9 @@
         <span data-k="custom_name">Custom</span>
         <span data-k="custom_break">Base {base} + {n} e-invoices {einv}</span>
         <span data-k="custom_seats">+ {seats} extra team members {seatcost}</span>
+        <span data-k="ent_cost">Price on request</span>
+        <span data-k="ent_break">Self-service plans go up to 10 users. For more, Enterprise is a plan agreed with us in a yearly contract.</span>
+        <span data-k="ent_cta">Ask about Enterprise</span>
         <span data-k="custom_note">Add the API, integrations or AI reading in the plan builder above to see the full price.</span>
       </div>
     </div>
@@ -432,7 +448,7 @@
           <tr><th scope="row">Price per year (2 months free)</th><td class="n"></td><td class="t">€120</td><td class="t">€270</td><td class="t">€590</td></tr>
           <tr><th scope="row">E-invoices exchanged per month</th><td class="n"></td><td class="t">50</td><td class="t">150</td><td class="t">400</td></tr>
           <tr><th scope="row">Each extra e-invoice</th><td class="n"></td><td class="t">€0.15</td><td class="t">€0.15</td><td class="t">€0.15</td></tr>
-          <tr><th scope="row">Team members</th><td class="t">1</td><td class="t">2</td><td class="t">5</td><td class="t">15</td></tr>
+          <tr><th scope="row">Team members</th><td class="t">1</td><td class="t">2</td><td class="t">5</td><td class="t">10</td></tr>
           <tr><th scope="row">Read-only users</th><td class="n"></td><td class="t">5</td><td class="t">20</td><td class="t">50</td></tr>
           <tr class="grp"><td colspan="5">Invoicing</td></tr>
           <tr><th scope="row">Unlimited drafts, templates and PDF</th><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td></tr>
@@ -454,7 +470,6 @@
           <tr><th scope="row">AI assistants for Claude, ChatGPT and others</th><td class="n"></td><td class="n"></td><td class="y"></td><td class="y"></td></tr>
           <tr class="grp"><td colspan="5">Support</td></tr>
           <tr><th scope="row">Support tickets in the app</th><td class="n"></td><td class="y"></td><td class="y"></td><td class="y"></td></tr>
-          <tr><th scope="row">Priority support</th><td class="n"></td><td class="n"></td><td class="y"></td><td class="y"></td></tr>
         </tbody>
       </table>
     </div>
